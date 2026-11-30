@@ -60,7 +60,7 @@
       ],
       "description": "A Receita ainda não definiu quem declara em 2027. Veja os critérios da declaração de 2026, o que pode mudar com a isenção até R$ 5 mil e por que saldo no banco não é renda.",
       "datePublished": "2026-11-18",
-      "dateModified": "2026-11-18",
+      "dateModified": "2026-11-30",
       "author": {
         "@type": "Person",
         "name": "Douglas Tassinari",
@@ -141,6 +141,28 @@
 <meta name="twitter:description" content="A Receita ainda não definiu o limite de 2027. Veja os critérios da declaração de 2026 (R$ 35.584), o que pode mudar e por que saldo no banco não é renda.">
 <meta name="twitter:image" content="https://jornadabrasil.com.br/assets/img/blog/quem-precisa-declarar-imposto-de-renda-2027.jpg">
   <link rel="alternate" type="application/rss+xml" title="Jornada Brasil — guias trabalhistas" href="/feed.xml">
+<style>
+    .dec{max-width:760px;margin:20px 0;position:static}
+    .dec .calc-panel-header h2{margin:0}
+    .dec [data-quando][hidden],.dec-acoes[hidden]{display:none}
+    .dec .campos .check{min-height:0}
+    .dec-saida{padding:0 22px 6px}
+    .dec-vazio{font-size:.9rem;color:var(--text-2);margin:0 0 12px}
+    .dec-veredito{border-radius:var(--radius-sm);padding:12px 14px;margin:0 0 12px;border:1px solid var(--border);background:var(--green-bg);line-height:1.5}
+    .dec-veredito.dec-nao{background:var(--amber-bg);border-color:var(--amber-border)}
+    .dec-veredito strong{display:block;font-size:1.2rem}
+    .dec-veredito span{font-size:.9rem}
+    .dec-marcos{list-style:none;padding:0;margin:0 0 12px}
+    .dec-marcos li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.9rem;line-height:1.4}
+    .dec-marcos strong{flex:0 0 88px;font-variant-numeric:tabular-nums}
+    .dec-sub{font-weight:700;margin:6px 0}
+    .dec-docs{margin:0 0 12px;padding-left:20px;font-size:.9rem;line-height:1.55}
+    .dec-nota{font-size:.82rem;color:var(--text-2);margin:0 0 8px;line-height:1.5}
+    .dec-acoes{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 8px}
+    .dec-btn{flex:1 1 180px;padding:11px 14px;border-radius:var(--radius-sm);font:700 .92rem/1.2 inherit;font-family:inherit;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+    .dec-btn--forte{background:#157A4C;border-color:#157A4C;color:#fff}
+    .dec-feedback{font-size:.82rem;color:var(--green);margin:0 22px 12px;min-height:1.1em}
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Ir para o conteúdo principal</a>
@@ -184,6 +206,7 @@
           <figure class="article-cover"><img src="/assets/img/blog/quem-precisa-declarar-imposto-de-renda-2027.webp" alt="Capa do artigo sobre quem precisa declarar o Imposto de Renda 2027, com o limite de R$ 35.584 da declaração de 2026" width="1200" height="630" decoding="async" fetchpriority="high"></figure>
 
           <p><strong>Resumo:</strong> a regra oficial para a declaração de 2027 (rendimentos de 2026) <strong>ainda não foi publicada</strong>: a Receita costuma divulgá-la em março. Como referência, na declaração de 2026 estava obrigado quem recebeu mais de <strong>R$ 35.584,00</strong> em rendimentos tributáveis, entre outros critérios. E <strong>o saldo parado no banco não é renda</strong>: o que conta é o que você recebeu no ano e o patrimônio em 31 de dezembro.</p>
+          <section class="calc-panel dec" id="preciso-declarar" aria-labelledby="preciso-declarar-t"><div class="calc-panel-header"><h2 id="preciso-declarar-t">Preciso declarar? Confira o seu caso</h2><p>Valores do ano de 2026. A referência são os limites da declaração de 2026, até saírem os de 2027.</p></div><div class="dec-caixa"><form data-decisao="declarar" class="campos" autocomplete="off" novalidate><div class="campo"><label class="rot" for="dec-tributaveis">Rendimentos tributáveis no ano (salário, aluguel, autônomo)</label><div class="grp"><input id="dec-tributaveis" name="tributaveis" type="text" inputmode="decimal" placeholder="Ex.: 38.000" class="mono"></div></div><div class="campo"><label class="rot" for="dec-isentos">Rendimentos isentos ou tributados só na fonte</label><div class="grp"><input id="dec-isentos" name="isentos" type="text" inputmode="decimal" placeholder="Ex.: 5.000" class="mono"></div><span class="dica">FGTS, indenização, 13º, rendimento de aplicação.</span></div><div class="campo"><label class="rot" for="dec-bens">Bens e direitos em 31 de dezembro</label><div class="grp"><input id="dec-bens" name="bens" type="text" inputmode="decimal" placeholder="Ex.: 120.000" class="mono"></div><span class="dica">Imóveis, veículos, poupança e aplicações, pelo valor pago.</span></div><div class="linha-campos"><div class="campo"><label class="rot" for="dec-bolsa">Total vendido em bolsa</label><div class="grp"><input id="dec-bolsa" name="bolsa" type="text" inputmode="decimal" placeholder="0" class="mono"></div></div><div class="campo"><label class="rot" for="dec-rural">Receita de atividade rural</label><div class="grp"><input id="dec-rural" name="rural" type="text" inputmode="decimal" placeholder="0" class="mono"></div></div></div><label class="check"><input type="checkbox" id="dec-ganho" name="ganho"><span>Vendi um bem com lucro que paga imposto</span></label><label class="check"><input type="checkbox" id="dec-outras" name="outras"><span>Passei a morar no Brasil em 2026, tenho investimentos ou empresa no exterior ou vendi imóvel para comprar outro</span></label><label class="check"><input type="checkbox" id="dec-retido" name="retido"><span>Tive imposto de renda descontado na fonte</span></label></form><div class="dec-saida" aria-live="polite"><noscript>Ative o JavaScript para usar esta ferramenta.</noscript></div><div class="dec-acoes" hidden><button type="button" class="dec-btn" data-acao="copiar">Copiar resultado</button></div><p class="dec-feedback" role="status"></p></div></section>
 
           <h2>O que já se sabe e o que ainda não foi definido</h2>
           <p>As regras da declaração de 2026 só foram anunciadas pela Receita em março de 2026, perto do início do prazo. O mesmo deve acontecer em 2027: <strong>o limite oficial do ano que vem ainda não existe</strong>. Por isso, desconfie de textos que já apresentam um número como definitivo: o que circula hoje é estimativa, e os blogs divergem entre si.</p>
@@ -290,5 +313,7 @@
   <script defer src="/shared/jb-data.js?v=20261016a"></script>
   <script defer src="/shared/jb-extras.js?v=20261016a"></script>
   <script src="/assets/js/nav.js?v=20261016a" defer></script>
+  <script src="/assets/js/decisoes.js?v=20261130a" defer></script>
+  <script src="/assets/js/decisoes-app.js?v=20261130a" defer></script>
 </body>
 </html>
