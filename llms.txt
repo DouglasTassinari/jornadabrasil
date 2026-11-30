@@ -12,6 +12,7 @@ Fatos atuais mais procurados (atualizado em 24/11/2026):
 
 ## Calculadoras
 - [Calculadora da escala 6x1 para 5x2](https://jornadabrasil.com.br/calculadora-escala-6x1/): dias de trabalho e de folga por ano na 6x1, na 5x2 e na 12x36, horas a menos com 42 e 40 horas e o novo valor da hora.
+- [Calculadora de DSR](https://jornadabrasil.com.br/calculadora-dsr/): dias úteis e descansos de cada mês de 2026 e 2027, hora extra, DSR e FGTS, com comparação com o holerite.
 - [Quinto dia útil](https://jornadabrasil.com.br/quinto-dia-util/): data-limite do pagamento do salário em cada mês de 2026 e 2027 (CLT, art. 459), com feriados locais.
 - [Salário líquido 2026](https://jornadabrasil.com.br/salario-liquido/): INSS e IRRF de 2026 com a isenção até R$ 5.000.
 - [Rescisão](https://jornadabrasil.com.br/rescisao/): verbas da demissão por motivo, aviso prévio proporcional e FGTS.
