@@ -61,6 +61,17 @@
       paginas: ['/rescisao/', '/seguro-desemprego/', '/guia-demissao/', '/blog/demissao-sem-justa-causa/', '/blog/seguro-desemprego-como-funciona/', '/blog/fui-demitido-o-que-fazer/'],
     },
     {
+      // vem depois de recolocacao-demitido: quando o PPMT for ligado, ele tem prioridade nas páginas em comum
+      id: 'concursos-questoes',
+      ativo: true,
+      rede: 'Lomadee (Qconcursos)',
+      titulo: 'Pensando em concurso público como próximo passo?',
+      texto: 'O Qconcursos é uma plataforma de estudo com questões de provas de concursos. Concurso costuma levar tempo: trate como um plano de médio prazo, sem contar com ele para as contas do mês.',
+      cta: 'Conhecer o Qconcursos',
+      url: 'https://lmdee.link/v7VxNkvg4jn7',
+      paginas: ['/blog/fui-demitido-o-que-fazer/', '/blog/demissao-sem-justa-causa/', '/blog/seguro-desemprego-como-funciona/'],
+    },
+    {
       id: 'declaracao-imposto-de-renda',
       ativo: false,
       rede: 'a definir (programa do próprio serviço ou Awin)',
