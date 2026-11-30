@@ -17,11 +17,11 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  // 18/11/2026: tudo desligado até a aprovação do AdSense (decisão para a nova revisão). Para religar uma recomendação, troque ativo por true.
+  // 30/11/2026: religadas as recomendações com link (AdSense recusado em 29/11; foco em receita de afiliado). Para desligar, troque ativo por false.
   var AFILIADOS = [
     {
       id: 'tazzin-contato',
-      ativo: false,
+      ativo: true,
       proprio: true,
       rede: 'Tazzin (serviço do autor do site)',
       titulo: 'Controle da sua empresa ainda vive em planilhas?',
@@ -58,7 +58,7 @@
       texto: 'Curso criado por uma profissional de RH, com foco em currículo, entrevista e processo seletivo, para quem precisa voltar ao mercado.',
       cta: 'Conhecer o preparatório para o mercado de trabalho',
       url: '',
-      paginas: ['/rescisao/', '/seguro-desemprego/', '/guia-demissao/', '/blog/demissao-sem-justa-causa/', '/blog/seguro-desemprego-como-funciona/'],
+      paginas: ['/rescisao/', '/seguro-desemprego/', '/guia-demissao/', '/blog/demissao-sem-justa-causa/', '/blog/seguro-desemprego-como-funciona/', '/blog/fui-demitido-o-que-fazer/'],
     },
     {
       id: 'declaracao-imposto-de-renda',
@@ -72,23 +72,23 @@
     },
     {
       id: 'livros-clt-financas',
-      ativo: false,
+      ativo: true,
       rede: 'Lomadee (Editora Foco)',
       titulo: 'Quer estudar direito do trabalho a fundo?',
       texto: 'Livros jurídicos e de legislação para estudar a CLT com calma e consultar sempre que precisar.',
       cta: 'Ver livros da Editora Foco',
       url: 'https://lmdee.link/g6mthKAOq2pI',
-      paginas: ['/blog/direitos-do-trabalhador-clt/', '/blog/jornada-de-trabalho/', '/blog/fim-da-escala-6x1/', '/blog/como-calcular-rescisao/'],
+      paginas: ['/blog/direitos-do-trabalhador-clt/', '/blog/jornada-de-trabalho/', '/blog/fim-da-escala-6x1/', '/blog/como-calcular-rescisao/', '/blog/fim-da-6x1-por-setor/', '/blog/fim-da-6x1-salario/', '/blog/excecoes-fim-da-6x1/', '/blog/hora-extra-fim-da-6x1/', '/blog/decreto-13173-escala-5x2/', '/blog/portaria-mte-2041-escala-5x2/'],
     },
     {
       id: 'motorista-pedagio',
-      ativo: false,
+      ativo: true,
       rede: 'Lomadee (Sem Parar)',
       titulo: 'Roda muito de carro para trabalhar?',
       texto: 'Pedágio e estacionamento pesam no lucro de quem dirige todo dia. A tag automática pode ajudar a controlar esses gastos.',
       cta: 'Conhecer a tag de pedágio',
       url: 'https://lmdee.link/1ZcoSrDk6Bp9',
-      paginas: ['/blog/quanto-ganha-motorista-aplicativo/', '/meu-lucro/'],
+      paginas: ['/blog/quanto-ganha-motorista-aplicativo/', '/meu-lucro/', '/blog/tag-de-pedagio-motorista-de-app/'],
     },
   ];
 
