@@ -46,6 +46,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="/assets/css/style.css?v=20261118a">
   <link rel="stylesheet" href="/shared/jb-extras.css?v=20261016a">
+  <link rel="stylesheet" href="/assets/css/calc-search.css?v=20261201a">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Calculadoras trabalhistas gratuitas 2026 — Jornada Brasil">
 <meta name="twitter:description" content="Catálogo completo de calculadoras trabalhistas: PJ vs CLT, salário líquido, rescisão, férias, 13º, horas extras e mais.">
@@ -114,6 +115,14 @@
       </nav>
       <h1 style="margin-top: 16px; font-size: clamp(1.5rem, 4vw, 2rem);">Ferramentas para trabalho, renda e carreira</h1>
       <p style="color: var(--text-2); margin-top: 8px; font-size: 1rem;">Calculadoras com memória, comparadores e roteiros personalizados. Tabelas oficiais de 2026.</p>
+        <form class="calc-search calc-search--left" role="search" action="/calculadoras/" method="get" data-calc-search>
+          <label class="calc-search-label" for="calc-search-input">Pesquisar calculadora</label>
+          <div class="calc-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="calc-search-input" name="s" placeholder="Buscar: férias, rescisão, 13º…" autocomplete="off" enterkeyhint="search" maxlength="80">
+            <button type="submit">Buscar</button>
+          </div>
+        </form>
         <div class="page-banner"><img src="/assets/img/blog/cat-calculadoras.webp" alt="Pessoas trabalhando em um escritório, com calculadora e dinheiro sobre a mesa" width="1200" height="630" decoding="async"></div>
     </div>
 
@@ -307,5 +316,6 @@
   <script defer src="/shared/jb-extras.js?v=20261016a"></script>
   <script src="/assets/js/nav.js?v=20261016a" defer></script>
   <script src="/assets/js/afiliados.js?v=20261130b" defer></script>
+  <script src="/assets/js/calc-search.js?v=20261201a" defer></script>
 </body>
 </html>
