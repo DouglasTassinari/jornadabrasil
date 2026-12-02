@@ -6,7 +6,23 @@
     <atom:link href="https://jornadabrasil.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Guias sobre direitos trabalhistas, salário, férias, 13º, FGTS e a nova jornada de trabalho, com as regras e tabelas oficiais.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 30 Nov 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Perdão de dívidas do MEI: quem tem direito e o que fazer para não perder</title>
+      <link>https://jornadabrasil.com.br/blog/perdao-dividas-mei/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/perdao-dividas-mei/</guid>
+      <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Autônomo</category>
+      <description>A LC 238/2026 perdoa dívidas de INSS do MEI vencidas até 13/10/2026, com baixa a partir de 1º/1/2027. Veja o que fica de fora, a condição para não perder e o que conferir agora.</description>
+    </item>
+    <item>
+      <title>A 1ª parcela do 13º não caiu até 30/11? O que fazer, passo a passo</title>
+      <link>https://jornadabrasil.com.br/blog/decimo-terceiro-atrasado/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/decimo-terceiro-atrasado/</guid>
+      <pubDate>Tue, 01 Dec 2026 15:00:00 GMT</pubDate>
+      <category>13º Salário</category>
+      <description>O prazo da 1ª parcela do 13º terminou em 30 de novembro de 2026. Veja como conferir, como cobrar a empresa, onde denunciar, a multa de R$ 176,03 por empregado e o prazo da 2ª parcela.</description>
+    </item>
     <item>
       <title>Fui demitido: o que fazer nos primeiros 30 dias (direitos, prazos e a volta ao mercado)</title>
       <link>https://jornadabrasil.com.br/blog/fui-demitido-o-que-fazer/</link>
@@ -470,22 +486,6 @@
       <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
       <category>Adicionais</category>
       <description>Entenda o adicional de periculosidade em 2026: 30% sobre o salário base, quais atividades têm direito, laudo e cumulatividade com insalubridade.</description>
-    </item>
-    <item>
-      <title>Seguro-Desemprego 2026 — Valor, Parcelas e Como Solicitar</title>
-      <link>https://jornadabrasil.com.br/blog/seguro-desemprego-como-funciona/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/seguro-desemprego-como-funciona/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Direitos Trabalhistas</category>
-      <description>Saiba como funciona o seguro-desemprego em 2026: tabela de cálculo, número de parcelas, quem tem direito e como dar entrada no benefício.</description>
-    </item>
-    <item>
-      <title>Trabalho Noturno 2026 — Adicional de 20% e Hora Reduzida</title>
-      <link>https://jornadabrasil.com.br/blog/trabalho-noturno/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/trabalho-noturno/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Adicionais</category>
-      <description>Entenda o adicional noturno de 20% em 2026: horário noturno (22h às 5h), hora noturna reduzida de 52min30s e reflexo no DSR e na remuneração.</description>
     </item>
   </channel>
 </rss>
