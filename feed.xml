@@ -6,7 +6,15 @@
     <atom:link href="https://jornadabrasil.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Guias sobre direitos trabalhistas, salário, férias, 13º, FGTS e a nova jornada de trabalho, com as regras e tabelas oficiais.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Wed, 02 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Faltas justificadas: quando a empresa não pode descontar do salário</title>
+      <link>https://jornadabrasil.com.br/blog/faltas-justificadas/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/faltas-justificadas/</guid>
+      <pubDate>Thu, 03 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Direitos Trabalhistas</category>
+      <description>A CLT lista as faltas que não podem ser descontadas: casamento, falecimento, nascimento de filho, doação de sangue, consultas na gravidez, exames de câncer e mais. Veja os dias de cada caso, como fica o atestado médico e a perda do DSR.</description>
+    </item>
     <item>
       <title>Perdão de dívidas do MEI: quem tem direito e o que fazer para não perder</title>
       <link>https://jornadabrasil.com.br/blog/perdao-dividas-mei/</link>
@@ -478,14 +486,6 @@
       <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
       <category>Direitos Trabalhistas</category>
       <description>Entenda a licença-maternidade em 2026: 120 dias padrão CLT, 180 dias no Empresa Cidadã, quem paga, estabilidade no emprego e direitos completos.</description>
-    </item>
-    <item>
-      <title>Adicional de Periculosidade 2026 — 30% e Como Funciona</title>
-      <link>https://jornadabrasil.com.br/blog/periculosidade/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/periculosidade/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Adicionais</category>
-      <description>Entenda o adicional de periculosidade em 2026: 30% sobre o salário base, quais atividades têm direito, laudo e cumulatividade com insalubridade.</description>
     </item>
   </channel>
 </rss>
