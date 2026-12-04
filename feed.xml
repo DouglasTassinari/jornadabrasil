@@ -6,7 +6,15 @@
     <atom:link href="https://jornadabrasil.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Guias sobre direitos trabalhistas, salário, férias, 13º, FGTS e a nova jornada de trabalho, com as regras e tabelas oficiais.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Thu, 03 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Ação trabalhista: o STF decidiu que cada pedido precisa ter um valor. O que muda</title>
+      <link>https://jornadabrasil.com.br/blog/valor-dos-pedidos-acao-trabalhista/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/valor-dos-pedidos-acao-trabalhista/</guid>
+      <pubDate>Fri, 04 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Direitos</category>
+      <description>Em 25/11/2026 o STF manteve a exigência de informar o valor de cada pedido na ação trabalhista. Veja quando vale estimativa, quando o valor limita a condenação, a partir de quando se aplica e o que reunir antes de entrar com a ação.</description>
+    </item>
     <item>
       <title>Faltas justificadas: quando a empresa não pode descontar do salário</title>
       <link>https://jornadabrasil.com.br/blog/faltas-justificadas/</link>
@@ -478,14 +486,6 @@
       <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
       <category>Jornada de Trabalho</category>
       <description>Jornada de trabalho em 2026: 8 h por dia, 44 h por semana até 15/12, 42 h a partir de 16/12/2026 e 40 h em 2027. Intervalos e trabalho aos domingos.</description>
-    </item>
-    <item>
-      <title>Licença-Maternidade 2026 — 120 ou 180 Dias e Salário Integral</title>
-      <link>https://jornadabrasil.com.br/blog/licenca-maternidade/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/licenca-maternidade/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Direitos Trabalhistas</category>
-      <description>Entenda a licença-maternidade em 2026: 120 dias padrão CLT, 180 dias no Empresa Cidadã, quem paga, estabilidade no emprego e direitos completos.</description>
     </item>
   </channel>
 </rss>
