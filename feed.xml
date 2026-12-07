@@ -6,7 +6,15 @@
     <atom:link href="https://jornadabrasil.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Guias sobre direitos trabalhistas, salário, férias, 13º, FGTS e a nova jornada de trabalho, com as regras e tabelas oficiais.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Fri, 04 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Estabilidade no emprego: quem não pode ser demitido sem justa causa e por quanto tempo</title>
+      <link>https://jornadabrasil.com.br/blog/estabilidade-no-emprego/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/estabilidade-no-emprego/</guid>
+      <pubDate>Mon, 07 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Direitos Trabalhistas</category>
+      <description>Gestante, acidentado, membro da CIPA, dirigente sindical: veja quem tem estabilidade, por quanto tempo, o que acontece se a empresa demitir e como fica no contrato de experiência e no aviso prévio.</description>
+    </item>
     <item>
       <title>Ação trabalhista: o STF decidiu que cada pedido precisa ter um valor. O que muda</title>
       <link>https://jornadabrasil.com.br/blog/valor-dos-pedidos-acao-trabalhista/</link>
@@ -478,14 +486,6 @@
       <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
       <category>Tabelas e Alíquotas</category>
       <description>Tabela do IRRF 2026 com as alíquotas atualizadas e a isenção efetiva até R$ 5.000 pela Lei 15.270/2025. Como calcular, com exemplos resolvidos.</description>
-    </item>
-    <item>
-      <title>Jornada de Trabalho 2026 — Limites, Intervalos e Direitos</title>
-      <link>https://jornadabrasil.com.br/blog/jornada-de-trabalho/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/jornada-de-trabalho/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Jornada de Trabalho</category>
-      <description>Jornada de trabalho em 2026: 8 h por dia, 44 h por semana até 15/12, 42 h a partir de 16/12/2026 e 40 h em 2027. Intervalos e trabalho aos domingos.</description>
     </item>
   </channel>
 </rss>
