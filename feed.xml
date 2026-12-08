@@ -6,7 +6,15 @@
     <atom:link href="https://jornadabrasil.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Guias sobre direitos trabalhistas, salário, férias, 13º, FGTS e a nova jornada de trabalho, com as regras e tabelas oficiais.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 07 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Trabalhar no Natal e no Ano Novo: 24 e 31 de dezembro são feriado? Quem recebe em dobro</title>
+      <link>https://jornadabrasil.com.br/blog/trabalho-no-natal-e-ano-novo/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/trabalho-no-natal-e-ano-novo/</guid>
+      <pubDate>Tue, 08 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Jornada de Trabalho</category>
+      <description>Natal (25/12) e Ano Novo (1º/01) são feriados nacionais; 24 e 31 de dezembro, não. Veja quem pode trabalhar, quando o pagamento é em dobro, a regra do comércio, da 12x36 e o que muda com a nova escala 5x2.</description>
+    </item>
     <item>
       <title>Estabilidade no emprego: quem não pode ser demitido sem justa causa e por quanto tempo</title>
       <link>https://jornadabrasil.com.br/blog/estabilidade-no-emprego/</link>
@@ -478,14 +486,6 @@
       <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
       <category>Tabelas e Alíquotas</category>
       <description>Veja a tabela do INSS 2026 com as alíquotas progressivas atualizadas. Aprenda como calcular o desconto do INSS no salário com exemplos práticos.</description>
-    </item>
-    <item>
-      <title>Tabela do IRRF 2026 — Alíquotas e Como Calcular o IR no Salário</title>
-      <link>https://jornadabrasil.com.br/blog/irrf-tabela-2026/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/irrf-tabela-2026/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Tabelas e Alíquotas</category>
-      <description>Tabela do IRRF 2026 com as alíquotas atualizadas e a isenção efetiva até R$ 5.000 pela Lei 15.270/2025. Como calcular, com exemplos resolvidos.</description>
     </item>
   </channel>
 </rss>
