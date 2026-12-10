@@ -6,7 +6,15 @@
     <atom:link href="https://jornadabrasil.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Guias sobre direitos trabalhistas, salário, férias, 13º, FGTS e a nova jornada de trabalho, com as regras e tabelas oficiais.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Tue, 08 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Escala 5x2 a partir de 16/12: o que conferir antes de começar</title>
+      <link>https://jornadabrasil.com.br/blog/escala-5x2-como-se-preparar/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/escala-5x2-como-se-preparar/</guid>
+      <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Jornada de Trabalho</category>
+      <description>Em 16/12/2026 começam os dois dias de descanso e as 42 horas. Veja o valor da hora, o banco de horas, o modelo de pedido ao RH e o que fazer se a empresa não cumprir.</description>
+    </item>
     <item>
       <title>Trabalhar no Natal e no Ano Novo: 24 e 31 de dezembro são feriado? Quem recebe em dobro</title>
       <link>https://jornadabrasil.com.br/blog/trabalho-no-natal-e-ano-novo/</link>
@@ -478,14 +486,6 @@
       <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
       <category>Adicionais</category>
       <description>Entenda o adicional de insalubridade em 2026: graus mínimo (10%), médio (20%) e máximo (40%), quem tem direito e como é calculado com o salário mínimo.</description>
-    </item>
-    <item>
-      <title>Tabela do INSS 2026 — Alíquotas e Como Calcular o Desconto</title>
-      <link>https://jornadabrasil.com.br/blog/inss-tabela-2026/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/inss-tabela-2026/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Tabelas e Alíquotas</category>
-      <description>Veja a tabela do INSS 2026 com as alíquotas progressivas atualizadas. Aprenda como calcular o desconto do INSS no salário com exemplos práticos.</description>
     </item>
   </channel>
 </rss>
