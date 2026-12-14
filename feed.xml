@@ -6,7 +6,23 @@
     <atom:link href="https://jornadabrasil.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Guias sobre direitos trabalhistas, salário, férias, 13º, FGTS e a nova jornada de trabalho, com as regras e tabelas oficiais.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Fri, 11 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Portaria MTE 2.141: escala 5x2 em jornadas especiais</title>
+      <link>https://jornadabrasil.com.br/blog/portaria-mte-2141-jornadas-especiais/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/portaria-mte-2141-jornadas-especiais/</guid>
+      <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Jornada de Trabalho</category>
+      <description>A Portaria MTE 2.141, de 3/12/2026, trata da 5x2 no telemarketing, nas categorias com lei própria e de quem fica mais de 7 dias fora de casa. Veja as regras.</description>
+    </item>
+    <item>
+      <title>Portaria MTE 2.184: horista, peça e folgas na 5x2</title>
+      <link>https://jornadabrasil.com.br/blog/portaria-mte-2184-horistas-escala-5x2/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/portaria-mte-2184-horistas-escala-5x2/</guid>
+      <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Jornada de Trabalho</category>
+      <description>Portaria MTE 2.184, de 11/12/2026: horista e tarefeiro não podem ganhar menos no mês, mais categorias podem negociar folgas e o avulso tem novo repouso.</description>
+    </item>
     <item>
       <title>Salário mínimo 2027: conta aponta R$ 1.743</title>
       <link>https://jornadabrasil.com.br/blog/salario-minimo-2027/</link>
@@ -470,22 +486,6 @@
       <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
       <category>Rescisão</category>
       <description>Demissão por acordo (distrato): aviso prévio pela metade, multa de 20% do FGTS, saque de 80% do saldo e por que não há seguro-desemprego. Com exemplo e comparação.</description>
-    </item>
-    <item>
-      <title>Direitos do Trabalhador CLT 2026 — Lista Completa</title>
-      <link>https://jornadabrasil.com.br/blog/direitos-do-trabalhador-clt/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/direitos-do-trabalhador-clt/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Direitos Trabalhistas</category>
-      <description>Conheça todos os direitos do trabalhador CLT em 2026: salário mínimo, FGTS, férias, 13º, hora extra, licença maternidade e muito mais.</description>
-    </item>
-    <item>
-      <title>Saque-aniversário do FGTS 2026 — Vale a Pena? Tabela e Comparação</title>
-      <link>https://jornadabrasil.com.br/blog/fgts-saque-aniversario/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/fgts-saque-aniversario/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>FGTS</category>
-      <description>Saque-aniversário do FGTS: como funciona a tabela por faixa de saldo, o que você perde na demissão e quando vale a pena trocar o saque-rescisão por ele.</description>
     </item>
   </channel>
 </rss>
