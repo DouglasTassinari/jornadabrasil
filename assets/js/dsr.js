@@ -4,6 +4,8 @@
    Usa os feriados de quinto-dia-util.js.
 
    Regras:
+   - horas feitas a partir de 16/12/2026: DSR = 1/6 das variáveis da semana
+     (Portaria MTE 2.041/2026, art. 11, § 7º); a conta abaixo vale até 15/12/2026;
    - DSR sobre variáveis = valor do mês ÷ dias úteis × dias de descanso
      (Lei 605/1949, art. 7º; Súmula 172 do TST para horas extras habituais
      e Súmula 27 para comissões);
@@ -76,6 +78,12 @@
     };
   }
 
+  // Dezembro de 2026 tem as duas contas: a pessoa escolhe o período (antes | depois do dia 16)
+  function regraNova(ano, mes, periodo) {
+    if (ano === 2026 && mes === 12) return periodo === 'depois';
+    return ano > 2026;
+  }
+
   function percentualDsr(c) { return c.descansos / c.uteis * 100; }
 
   function comparar(esperado, pago) {
@@ -89,12 +97,13 @@
   function calcular(e) {
     var cal = calendario(e.ano, e.mes, e);
     var modo = e.modo === 'valor' ? 'valor' : 'horas';
-    var r = { modo: modo, calendario: cal, linhas: [] };
+    var nova = regraNova(e.ano, e.mes, e.periodo);
+    var r = { modo: modo, calendario: cal, nova: nova, linhas: [] };
     var extra;
 
     if (modo === 'valor') {
       extra = lerValor(e.valorVariavel);
-      if (!extra) return { vazio: true, modo: modo, calendario: cal };
+      if (!extra) return { vazio: true, modo: modo, calendario: cal, nova: nova };
       extra = r2(extra);
     } else {
       var salario = lerValor(e.salario);
@@ -103,7 +112,7 @@
         { horas: lerHoras(e.h1), perc: lerValor(e.p1) === null ? 50 : lerValor(e.p1) },
         { horas: lerHoras(e.h2), perc: lerValor(e.p2) === null ? 100 : lerValor(e.p2) },
       ];
-      if (!salario || !(faixas[0].horas + faixas[1].horas > 0)) return { vazio: true, modo: modo, calendario: cal };
+      if (!salario || !(faixas[0].horas + faixas[1].horas > 0)) return { vazio: true, modo: modo, calendario: cal, nova: nova };
       r.salario = salario;
       r.divisor = divisor;
       r.valorHora = salario / divisor;
@@ -117,7 +126,7 @@
     }
 
     r.extra = extra;
-    r.dsr = r2(extra / cal.uteis * cal.descansos);
+    r.dsr = nova ? r2(extra / 6) : r2(extra / cal.uteis * cal.descansos);
     r.total = r2(extra + r.dsr);
     r.fgts = r2(r.total * 0.08);
 
@@ -153,7 +162,8 @@
     r.linhas.forEach(function (l) {
       linhas.push('- ' + horasTexto(l.horas) + ' h extras com ' + horasTexto(l.perc) + '%: ' + brl(l.valor));
     });
-    linhas.push('- DSR: ' + brl(r.extra) + ' ÷ ' + c.uteis + ' dias úteis × ' + c.descansos + ' descansos = ' + brl(r.dsr), '');
+    linhas.push('- DSR: ' + brl(r.extra) + (r.nova ? ' ÷ 6 = ' + brl(r.dsr) + ' (Portaria MTE 2.041/2026, art. 11)'
+      : ' ÷ ' + c.uteis + ' dias úteis × ' + c.descansos + ' descansos = ' + brl(r.dsr)), '');
     r.conferencia.itens.forEach(function (i) {
       linhas.push(i.nome + ': pela minha conta ' + brl(i.esperado) + '; no holerite ' + brl(i.pago) + '.');
     });
@@ -165,7 +175,12 @@
     return '<div class="item ' + (classe || 'prov') + '"><span class="nome">' + nome + '</span><span class="val mono">' + valor + '</span></div>';
   }
 
-  function calendarioHTML(c) {
+  function calendarioHTML(c, nova) {
+    if (nova) {
+      return '<p class="dsr-mes"><strong>' + mesAno(c).replace(/^./, function (x) { return x.toUpperCase(); }) +
+        ':</strong> para horas feitas a partir de 16/12/2026, o DSR equivale a <strong>1/6 (16,7%)</strong> da hora extra habitual, em qualquer mês.</p>' +
+        '<p class="dsr-fer">Regra da Portaria MTE 2.041/2026 (art. 11). Se a sua convenção coletiva prevê conta melhor, vale a convenção.</p>';
+    }
     var fer = c.feriados.map(function (f) { return dataCurta(f.data) + ' (' + f.nome + ')'; }).join(', ');
     return '<p class="dsr-mes"><strong>' + mesAno(c).replace(/^./, function (x) { return x.toUpperCase(); }) + ':</strong> ' +
       c.uteis + ' dias úteis e ' + c.descansos + ' de descanso (' + c.domingos + ' domingos' +
@@ -176,7 +191,7 @@
   }
 
   function resultadoHTML(r) {
-    var c = r.calendario, h = [calendarioHTML(c)];
+    var c = r.calendario, h = [calendarioHTML(c, r.nova)];
     if (r.vazio) {
       h.push('<p class="dsr-vazio">' + (r.modo === 'valor'
         ? 'Digite o valor das horas extras ou comissões para ver o DSR.'
@@ -185,7 +200,7 @@
     }
     // a jornada de 42 horas começa no meio do mês: dois divisores em dezembro de 2026
     if (c.ano === 2026 && c.mes === 12 && r.modo === 'horas') {
-      h.push('<p class="qdu-nota">Em 16/12/2026 a jornada cai para 42 horas e o divisor de quem fazia 44 passa de 220 para 210. Calcule em separado as horas feitas até o dia 15 e a partir do dia 16.</p>');
+      h.push('<p class="qdu-nota">Em 16/12/2026 a jornada cai para 42 horas e o divisor de quem fazia 44 passa de 220 para 210. O DSR também muda de conta. Calcule em separado as horas feitas até o dia 15 e a partir do dia 16.</p>');
     }
     var conf = r.conferencia;
     if (conf) {
@@ -194,14 +209,14 @@
       var texto = conf.situacao === 'falta'
         ? 'Mais ' + brl(conf.fgtsFalta) + ' de FGTS. Se a mesma diferença se repetir por 12 meses, são ' + brl(conf.em12Meses) + '. Antes de cobrar, veja os motivos possíveis abaixo.'
         : conf.situacao === 'acima'
-          ? 'Isso costuma indicar adicional maior na convenção coletiva, outra parcela na base da hora ou feriado local que não entrou na conta.'
+          ? 'Isso costuma indicar adicional maior na convenção coletiva, outra parcela na base da hora ' + (r.nova ? 'ou a conta antiga do DSR, por dias úteis.' : 'ou feriado local que não entrou na conta.')
           : 'Diferenças de até ' + brl(TOLERANCIA) + ' são tratadas como arredondamento.';
       h.push('<div class="dsr-veredito dsr-' + conf.situacao + '"><strong>' + titulo + '</strong><span>' + texto + '</span></div>');
     }
     h.push('<div class="demo-corpo">');
     r.linhas.forEach(function (l) { h.push(linha(horasTexto(l.horas) + ' h extras com ' + horasTexto(l.perc) + '%', brl(l.valor))); });
     if (r.modo === 'valor') h.push(linha('Horas extras ou comissões', brl(r.extra)));
-    h.push(linha('DSR (' + brl(r.extra) + ' ÷ ' + c.uteis + ' × ' + c.descansos + ')', brl(r.dsr)));
+    h.push(linha('DSR (' + brl(r.extra) + (r.nova ? ' ÷ 6' : ' ÷ ' + c.uteis + ' × ' + c.descansos) + ')', brl(r.dsr)));
     h.push('<div class="total"><div class="lbl"><b>Total bruto no holerite</b><small>antes de INSS e IR · FGTS do mês: ' + brl(r.fgts) + '</small></div><span class="grande">' + brl(r.total) + '</span></div>');
     h.push('</div>');
     if (r.valorHora) h.push('<p class="dsr-fer">Hora normal usada: ' + brl(r.salario) + ' ÷ ' + horasTexto(r.divisor) + ' = ' + brl(r.valorHora) + '.</p>');
@@ -220,9 +235,9 @@
   function tabelaAnoHTML(ano, exemplo) {
     var h = ['<table class="data-table"><thead><tr><th scope="col">Mês de ' + ano + '</th><th scope="col">Dias úteis</th><th scope="col">Descansos</th><th scope="col">DSR sobre a hora extra</th><th scope="col">DSR de ' + brl(exemplo) + ' extras</th></tr></thead><tbody>'];
     for (var mes = 1; mes <= 12; mes++) {
-      var c = calendario(ano, mes);
+      var c = calendario(ano, mes), nova = regraNova(ano, mes);
       h.push('<tr><td><a href="?m=' + mes + '&amp;a=' + ano + '#calculadora" rel="nofollow">' + Q.nomeMes(mes).replace(/^./, function (x) { return x.toUpperCase(); }) + '</a></td><td>' + c.uteis + '</td><td>' + c.descansos + '</td><td>' +
-        percentualDsr(c).toFixed(1).replace('.', ',') + '%</td><td>' + brl(r2(exemplo / c.uteis * c.descansos)) + '</td></tr>');
+        (nova ? 100 / 6 : percentualDsr(c)).toFixed(1).replace('.', ',') + '%</td><td>' + brl(r2(nova ? exemplo / 6 : exemplo / c.uteis * c.descansos)) + '</td></tr>');
     }
     h.push('</tbody></table>');
     return h.join('');
@@ -245,6 +260,7 @@
     lerValor: lerValor,
     lerHoras: lerHoras,
     calendario: calendario,
+    regraNova: regraNova,
     percentualDsr: percentualDsr,
     calcular: calcular,
     mensagemRh: mensagemRh,

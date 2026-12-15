@@ -51,6 +51,7 @@
       salario: el.salario.value, divisor: el.divisor.value,
       h1: el.h1.value, p1: el.p1.value, h2: el.h2.value, p2: el.p2.value,
       valorVariavel: el.variavel.value,
+      periodo: el.periodo.value,
       feriados: el.feriados.value, sabadoDescanso: el.sabado.checked,
       pagoExtra: el.pagoextra.value, pagoDsr: el.pagodsr.value,
     };
@@ -58,9 +59,13 @@
 
   function atualizar(peloUsuario) {
     var e = ler();
-    // jornada de 42 horas a partir de 2027: o divisor usual passa a 210
+    var nova = D.regraNova(e.ano, e.mes, e.periodo);
+    document.getElementById('dsr-campo-periodo').hidden = !(e.ano === 2026 && e.mes === 12);
+    // na conta nova (1/6), feriados e sábado não entram
+    Array.prototype.forEach.call(form.querySelectorAll('[data-conta-antiga]'), function (b) { b.hidden = nova; });
+    // jornada de 42 horas a partir de 16/12/2026: o divisor usual passa a 210 (200 em 2028)
     if (!divisorEscolhido) {
-      form.elements.divisor.value = e.ano >= 2027 ? '210' : '220';
+      form.elements.divisor.value = e.ano >= 2028 ? '200' : nova ? '210' : '220';
       e.divisor = form.elements.divisor.value;
     }
     Array.prototype.forEach.call(form.querySelectorAll('[data-modo]'), function (bloco) {

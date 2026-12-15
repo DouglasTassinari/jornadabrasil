@@ -58,7 +58,7 @@
   <!-- DSR e conferência da hora extra -->
   <url>
     <loc>https://jornadabrasil.com.br/calculadora-dsr/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -73,7 +73,7 @@
   <!-- Calculadora da escala 6x1 para 5x2 (fim da 6x1) -->
   <url>
     <loc>https://jornadabrasil.com.br/calculadora-escala-6x1/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -119,7 +119,7 @@
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/salario-liquido/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -143,13 +143,13 @@
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/horas-extras/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/adicional-noturno/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -327,7 +327,7 @@
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/blog/como-calcular-dsr/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -345,7 +345,7 @@
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/blog/jornada-de-trabalho/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -456,31 +456,31 @@
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/blog/fim-da-escala-6x1/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/blog/hora-extra-fim-da-6x1/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/blog/fim-da-6x1-por-setor/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/blog/fim-da-6x1-salario/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/blog/excecoes-fim-da-6x1/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -516,7 +516,7 @@
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/blog/dsr-2026-mes-a-mes/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -564,7 +564,7 @@
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/blog/portaria-mte-2041-escala-5x2/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -576,7 +576,7 @@
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/blog/cni-contesta-decreto-portaria-5x2-stf/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -642,13 +642,13 @@
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/blog/escala-5x2-como-se-preparar/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jornadabrasil.com.br/blog/salario-minimo-2027/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

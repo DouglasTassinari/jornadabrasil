@@ -59,6 +59,27 @@ function jornadaMensalPadrao(hoje = new Date()){
   return 220;
 }
 const JORNADA_PADRAO = jornadaMensalPadrao();
+
+// Reflexo das variáveis habituais no DSR. Com dois repousos por semana, a Portaria MTE
+// 2.041/2026 (art. 11, § 7º) fixa 1/6 do total da semana. Para horas feitas até 15/12/2026
+// vale a conta por dias úteis (Lei 605/1949; Súmula 172 do TST).
+function regraDSRPadrao(hoje = new Date()){
+  return hoje >= new Date(2026, 11, 16) ? 'sexto' : 'dias';
+}
+const REGRA_DSR_PADRAO = regraDSRPadrao();
+const OPCOES_REGRA_DSR = [
+  {v:'sexto', t:'1/6 — horas feitas a partir de 16/12/2026'},
+  {v:'dias', t:'Dias úteis e descansos — horas até 15/12/2026'},
+];
+function reflexoDSR(base, regra, diasUteis, descansos){
+  if (regra === 'sexto') return r2(nz(base)/6);
+  return nz(diasUteis) > 0 ? r2((nz(base)/nz(diasUteis))*nz(descansos)) : 0;
+}
+function memDSR(base, valor, regra, diasUteis, descansos){
+  return regra === 'sexto'
+    ? `${BRL(base)} ÷ 6 = ${BRL(valor)} (Portaria MTE 2.041/2026, art. 11)`
+    : `${BRL(base)} ÷ ${diasUteis} dias úteis × ${descansos} domingos e feriados = ${BRL(valor)}`;
+}
 const DICA_JORNADA = '220h = 44h/semana · 210h = 42h (a partir de 16/12/2026) · 200h = 40h';
 
 // Salário-família 2026 (Portaria Interministerial MPS/MF) — teto de renda próprio, não é o salário mínimo
@@ -154,14 +175,14 @@ function ferias({ bruto, dias=30, venderDias=0, deps=0 }){
   return { bruto:r2(bruto), dias, diasGozo, venderDias, valorGozo, tercoGozo, abono, tercoAbono, baseTributavel, inss, irrf, liquido };
 }
 
-function horasExtras({ bruto, jornadaMensal=220, qtdHoras=0, percentual=50, dsr=false, diasUteis=25, domingosFeriados=5 }){
+function horasExtras({ bruto, jornadaMensal=220, qtdHoras=0, percentual=50, dsr=false, regraDSR='dias', diasUteis=25, domingosFeriados=5 }){
   bruto = nz(bruto);
   jornadaMensal = nz(jornadaMensal) || 220;
   const valorHora = r2(bruto/jornadaMensal);
   const valorHoraExtra = r2(valorHora*(1+nz(percentual)/100));
   const totalHE = r2(valorHoraExtra*nz(qtdHoras));
   let valorDSR = 0;
-  if (dsr && nz(diasUteis)>0) valorDSR = r2((totalHE/nz(diasUteis))*nz(domingosFeriados));
+  if (dsr) valorDSR = reflexoDSR(totalHE, regraDSR, diasUteis, domingosFeriados);
   const total = r2(totalHE + valorDSR);
   return { valorHora, valorHoraExtra, qtdHoras:nz(qtdHoras), percentual:nz(percentual), totalHE, valorDSR, dsr, total };
 }
@@ -297,7 +318,7 @@ function rescisao({ bruto, admissao, desligamento, motivo, aviso='indenizado', t
 function folhaCompleta({ bruto, deps=0, pensao=0,
   heQtd50=0, heQtd100=0, hJornadaMensal=220,
   adicNoturno=false, horasNoturnas=0,
-  dsr=true, diasUteis=25, domingosFeriados=5,
+  dsr=true, regraDSR='dias', diasUteis=25, domingosFeriados=5,
   insalubridadeGrau='nenhum', periculosidade=false,
   comissoes=0, outros_proventos=0,
   sfFilhos=0,
@@ -325,10 +346,10 @@ function folhaCompleta({ bruto, deps=0, pensao=0,
   const sfValor = sfQualifica ? r2(nz(sfFilhos) * SF_VALOR) : 0;
   // Reflexo no DSR: horas extras e adicional noturno habituais repercutem no descanso
   // semanal remunerado (Lei 605/1949, art. 7º, § 2º; Súmulas 172 e 60/II do TST).
-  // DSR = (variáveis do mês ÷ dias úteis) × (domingos + feriados).
+  // Até 15/12/2026: (variáveis ÷ dias úteis) × (domingos + feriados). Depois: 1/6.
   const baseDSR = r2(heValor50 + heValor100 + adicNoturnoValor);
-  const dsrValor = (dsr && baseDSR > 0 && nz(diasUteis) > 0)
-    ? r2((baseDSR / nz(diasUteis)) * nz(domingosFeriados))
+  const dsrValor = (dsr && baseDSR > 0)
+    ? reflexoDSR(baseDSR, regraDSR, diasUteis, domingosFeriados)
     : 0;
   const brutoTrib = r2(bruto + heValor50 + heValor100 + adicNoturnoValor + dsrValor + insaVal + perVal + nz(comissoes) + nz(outros_proventos));
   const brutoTotal = r2(brutoTrib + sfValor);
@@ -554,8 +575,9 @@ const CALCS = {
       {id:'adicNoturno', tipo:'check', rot:'Tem adicional noturno (20% — horas entre 22h e 5h)'},
       {id:'horasNoturnas', tipo:'numero', rot:'Horas noturnas no mês', def:'0', min:0, showIf:(v)=>v.adicNoturno},
       {id:'dsr', tipo:'check', rot:'Reflexo no DSR sobre horas extras e adicional noturno', def:true, showIf:(v)=>temVariaveis(v)},
-      {id:'diasUteis', tipo:'numero', rot:'Dias úteis no mês', def:'25', min:1, max:27, meia:true, showIf:(v)=>v.dsr && temVariaveis(v)},
-      {id:'domingosFeriados', tipo:'numero', rot:'Domingos + feriados', def:'5', min:1, max:10, meia:true, showIf:(v)=>v.dsr && temVariaveis(v)},
+      {id:'regraDSR', tipo:'select', rot:'Conta do DSR', def:REGRA_DSR_PADRAO, opcoes:OPCOES_REGRA_DSR, dica:'a convenção coletiva pode prever conta melhor', showIf:(v)=>v.dsr && temVariaveis(v)},
+      {id:'diasUteis', tipo:'numero', rot:'Dias úteis no mês', def:'25', min:1, max:27, meia:true, showIf:(v)=>v.dsr && temVariaveis(v) && v.regraDSR==='dias'},
+      {id:'domingosFeriados', tipo:'numero', rot:'Domingos + feriados', def:'5', min:1, max:10, meia:true, showIf:(v)=>v.dsr && temVariaveis(v) && v.regraDSR==='dias'},
       {id:'insalubridadeGrau', tipo:'select', rot:'Insalubridade', def:'nenhum', opcoes:[
         {v:'nenhum', t:'Não há'},
         {v:'min10', t:'Mínimo: grau mínimo (10% do SM)'},
@@ -607,7 +629,7 @@ const CALCS = {
       if(r.dsrValor>0)
         avisos.push({tipo:'info', txt:`DSR incluído: horas extras e adicional noturno habituais repercutem no descanso semanal remunerado (Lei 605/1949 e Súmula 172 do TST). O reflexo de ${BRL(r.dsrValor)} é provento tributável e entra na base do INSS e do IRRF.`});
       else if(!v.dsr && r.baseDSR>0)
-        avisos.push({tipo:'warn', txt:`Reflexo no DSR desativado. Quando as horas extras e o adicional noturno são habituais, o DSR é devido — seriam ${BRL(r2((r.baseDSR/(nz(v.diasUteis)||25))*(nz(v.domingosFeriados)||5)))} a mais no holerite.`});
+        avisos.push({tipo:'warn', txt:`Reflexo no DSR desativado. Quando as horas extras e o adicional noturno são habituais, o DSR é devido — seriam ${BRL(reflexoDSR(r.baseDSR, v.regraDSR, nz(v.diasUteis)||25, nz(v.domingosFeriados)||5))} a mais no holerite.`});
       if(r.irrf.usouSimplificado)
         avisos.push({tipo:'info', txt:'IRRF: aplicado o desconto simplificado (R$ 607,20) por ser mais vantajoso.'});
       if(r.irrf.redutor>0 && r.irrf.valor===0)
@@ -620,7 +642,7 @@ const CALCS = {
       if(r.adicNoturnoValor>0)
         memoria.push(`Adicional noturno: hora noturna reduzida — ${v.horasNoturnas}h reais × 1,143 = ${r.horasNotComputadas.toFixed(2)}h computadas × ${BRL(r.valorHora)} × 20% = ${BRL(r.adicNoturnoValor)}.`);
       if(r.dsrValor>0)
-        memoria.push(`DSR sobre as variáveis: ${BRL(r.baseDSR)} ÷ ${r.diasUteis} dias úteis × ${r.domingosFeriados} domingos e feriados = ${BRL(r.dsrValor)}.`);
+        memoria.push(`DSR sobre as variáveis: ${memDSR(r.baseDSR, r.dsrValor, v.regraDSR, r.diasUteis, r.domingosFeriados)}.`);
       memoria.push(
         `Bruto tributável: ${BRL(r.brutoTrib)}${r.dsrValor>0?' (já com o DSR)':''}${r.sfValor>0?' — salário-família isento e excluído da base':''}.`,
         memINSS(r.brutoTrib, r.inss), memIRRF(r.irrf),
@@ -774,12 +796,13 @@ const CALCS = {
       ]},
       {id:'jornadaMensal', tipo:'numero', rot:'Jornada mensal (horas)', def:String(JORNADA_PADRAO), min:1, max:300, dica:DICA_JORNADA},
       {id:'dsr', tipo:'check', rot:'Incluir reflexo no DSR (descanso semanal)', def:true},
-      {id:'diasUteis', tipo:'numero', rot:'Dias úteis no mês', def:'25', min:1, max:27, meia:true, showIf:(v)=>v.dsr},
-      {id:'domingosFeriados', tipo:'numero', rot:'Domingos + feriados', def:'5', min:1, max:10, meia:true, showIf:(v)=>v.dsr},
+      {id:'regraDSR', tipo:'select', rot:'Conta do DSR', def:REGRA_DSR_PADRAO, opcoes:OPCOES_REGRA_DSR, dica:'a convenção coletiva pode prever conta melhor', showIf:(v)=>v.dsr},
+      {id:'diasUteis', tipo:'numero', rot:'Dias úteis no mês', def:'25', min:1, max:27, meia:true, showIf:(v)=>v.dsr && v.regraDSR==='dias'},
+      {id:'domingosFeriados', tipo:'numero', rot:'Domingos + feriados', def:'5', min:1, max:10, meia:true, showIf:(v)=>v.dsr && v.regraDSR==='dias'},
     ],
     calcular(v){
       if(v.bruto<=0 || v.qtdHoras<=0) return {vazio:true};
-      const r = horasExtras({ bruto:v.bruto, jornadaMensal:v.jornadaMensal, qtdHoras:v.qtdHoras, percentual:Number(v.percentual), dsr:v.dsr, diasUteis:v.diasUteis, domingosFeriados:v.domingosFeriados });
+      const r = horasExtras({ bruto:v.bruto, jornadaMensal:v.jornadaMensal, qtdHoras:v.qtdHoras, percentual:Number(v.percentual), dsr:v.dsr, regraDSR:v.regraDSR, diasUteis:v.diasUteis, domingosFeriados:v.domingosFeriados });
       const proventos=[{nome:`${r.qtdHoras} h extras a ${PCT(r.percentual)}`, valor:r.totalHE}];
       if(r.valorDSR>0) proventos.push({nome:'Reflexo no DSR', valor:r.valorDSR});
       const memoria=[
@@ -787,7 +810,7 @@ const CALCS = {
         `Hora extra: ${BRL(r.valorHora)} + ${PCT(r.percentual)} = ${BRL(r.valorHoraExtra)}.`,
         `Total: ${BRL(r.valorHoraExtra)} × ${r.qtdHoras}h = ${BRL(r.totalHE)}.`,
       ];
-      if(r.valorDSR>0) memoria.push(`DSR: ${BRL(r.totalHE)} ÷ ${v.diasUteis} dias úteis × ${v.domingosFeriados} = ${BRL(r.valorDSR)}.`);
+      if(r.valorDSR>0) memoria.push(`DSR: ${memDSR(r.totalHE, r.valorDSR, v.regraDSR, v.diasUteis, v.domingosFeriados)}.`);
       const avisos=[{tipo:'info', txt:'Valor bruto das horas extras. O total entra na base do mês e sofre INSS e IRRF junto com o salário.'}];
       return { proventos, descontos:[], destaque:{label:'Total em horas extras', sub:'valor bruto no mês', valor:r.total}, memoria, avisos };
     }
@@ -802,8 +825,9 @@ const CALCS = {
       {id:'jornadaMensal', tipo:'numero', rot:'Jornada mensal (horas)', def:String(JORNADA_PADRAO), min:1, max:300, meia:true, dica:DICA_JORNADA},
       {id:'horasNoturnas', tipo:'numero', rot:'Horas noturnas trabalhadas', def:'', min:0, passo:'0.5', meia:true},
       {id:'dsr', tipo:'check', rot:'Incluir reflexo no DSR', def:true},
-      {id:'diasUteis', tipo:'numero', rot:'Dias úteis no mês', def:'25', min:1, max:27, meia:true, showIf:(v)=>v.dsr},
-      {id:'domingosFeriados', tipo:'numero', rot:'Domingos + feriados', def:'5', min:1, max:10, meia:true, showIf:(v)=>v.dsr},
+      {id:'regraDSR', tipo:'select', rot:'Conta do DSR', def:REGRA_DSR_PADRAO, opcoes:OPCOES_REGRA_DSR, dica:'a convenção coletiva pode prever conta melhor', showIf:(v)=>v.dsr},
+      {id:'diasUteis', tipo:'numero', rot:'Dias úteis no mês', def:'25', min:1, max:27, meia:true, showIf:(v)=>v.dsr && v.regraDSR==='dias'},
+      {id:'domingosFeriados', tipo:'numero', rot:'Domingos + feriados', def:'5', min:1, max:10, meia:true, showIf:(v)=>v.dsr && v.regraDSR==='dias'},
     ],
     calcular(v){
       if(v.bruto<=0 || v.horasNoturnas<=0) return {vazio:true};
@@ -813,7 +837,7 @@ const CALCS = {
       const adicPct = 0.20;
       const adicValor = r2(horaBase * adicPct * horasNot);
       let dsrValor = 0;
-      if(v.dsr && nz(v.diasUteis)>0) dsrValor = r2((adicValor/nz(v.diasUteis))*nz(v.domingosFeriados));
+      if(v.dsr) dsrValor = reflexoDSR(adicValor, v.regraDSR, v.diasUteis, v.domingosFeriados);
       const total = r2(adicValor + dsrValor);
       const proventos=[{nome:`Adicional noturno (${v.horasNoturnas}h × 20%)`, valor:adicValor}];
       if(dsrValor>0) proventos.push({nome:'Reflexo no DSR', valor:dsrValor});
@@ -822,7 +846,7 @@ const CALCS = {
         `Hora noturna reduzida: cada hora real = 60/52,5 = 1,143 horas contadas. ${v.horasNoturnas}h × 1,143 = ${horasNot.toFixed(2)}h.`,
         `Adicional: ${BRL(horaBase)} × 20% × ${horasNot.toFixed(2)}h = ${BRL(adicValor)}.`,
       ];
-      if(dsrValor>0) memoria.push(`DSR: ${BRL(adicValor)} ÷ ${v.diasUteis} dias úteis × ${v.domingosFeriados} domingos/feriados = ${BRL(dsrValor)}.`);
+      if(dsrValor>0) memoria.push(`DSR: ${memDSR(adicValor, dsrValor, v.regraDSR, v.diasUteis, v.domingosFeriados)}.`);
       return { proventos, descontos:[], destaque:{label:'Adicional noturno', sub:'valor bruto mensal', valor:total}, memoria, avisos:[{tipo:'info', txt:'O adicional noturno integra a base de cálculo do INSS e IRRF junto com o salário mensal.'}] };
     }
   },

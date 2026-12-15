@@ -121,3 +121,14 @@ test('simulação: a caixa "Série" lista só os artigos que já saíram', () =>
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('artigo com "segurar" não é publicado pelo robô', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'jb-segurar-'));
+  try {
+    fs.mkdirSync(path.join(tmp, 'agendados', 'x'), { recursive: true });
+    fs.mkdirSync(path.join(tmp, 'blog'));
+    fs.writeFileSync(path.join(tmp, 'agendados', 'x', 'meta.json'), JSON.stringify({ slug: 'x', publicar_em: '2026-01-01', segurar: true }));
+    assert.deepEqual(executar(tmp, '2026-12-31', { respeitarEspera: true }), []);
+    assert.equal(lerAgendados(tmp).length, 1);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});

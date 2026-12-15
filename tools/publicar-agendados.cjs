@@ -6,6 +6,8 @@
  *   - index.html  → a página pronta, já com a data de publicação
  *   - meta.json   → { slug, publicar_em: "AAAA-MM-DD", card: {tag, titulo, resumo},
  *                     mapa: {secao, texto} }
+ *     Com "segurar": true, o artigo não sai sozinho, mesmo com a data vencida. Para
+ *     publicar, apague essa linha do meta.json e rode este script.
  * A pasta agendados/ não vai para o site (está no exclude do _config.yml).
  *
  * Quando chega a data (horário de Brasília), este script:
@@ -173,8 +175,8 @@ function publicar(raiz, meta) {
   fs.rmSync(origem, { recursive: true, force: true });
 }
 
-function executar(raiz, hoje) {
-  const devidos = lerAgendados(raiz).filter((m) => m.publicar_em <= hoje);
+function executar(raiz, hoje, { respeitarEspera = false } = {}) {
+  const devidos = lerAgendados(raiz).filter((m) => m.publicar_em <= hoje && !(respeitarEspera && m.segurar));
   for (const meta of devidos) publicar(raiz, meta);
   if (devidos.length) {
     naHome(raiz);
@@ -187,11 +189,11 @@ function executar(raiz, hoje) {
 if (require.main === module) {
   const raiz = path.resolve(process.env.JB_RAIZ || path.join(__dirname, '..'));
   const hoje = hojeEmBrasilia();
-  const publicados = executar(raiz, hoje);
+  const publicados = executar(raiz, hoje, { respeitarEspera: true });
   const restantes = lerAgendados(raiz);
   console.log(`Hoje (Brasília): ${hoje}`);
   console.log(publicados.length ? `Publicados: ${publicados.join(', ')}` : 'Nenhum artigo para publicar hoje.');
-  for (const m of restantes) console.log(`Agendado: ${m.publicar_em}  ${m.slug}`);
+  for (const m of restantes) console.log(`Agendado: ${m.publicar_em}  ${m.slug}${m.segurar ? '  (segurado)' : ''}`);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `publicados=${publicados.join(', ')}\n`);
 }
 

@@ -1,7 +1,7 @@
 // Portal Brasil — Service Worker
 // Estratégia: Cache-First para estáticos, Network-First para HTML e JSON
 
-const CACHE_VERSION = 'v9';
+const CACHE_VERSION = 'v10';
 const STATIC_CACHE = `jornadabrasil-static-${CACHE_VERSION}`;
 const HTML_CACHE = `jornadabrasil-html-${CACHE_VERSION}`;
 

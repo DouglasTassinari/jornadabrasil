@@ -12,10 +12,14 @@ const ARQ = path.join(raiz, 'calculadora-dsr', 'index.html');
 const EXEMPLO = 400;
 
 function bloco(ano) {
+  if (D.regraNova(ano, 1)) {
+    return `<p>Em ${ano}, pela regra de 1/6 (Portaria MTE 2.041/2026, art. 11), os mesmos ${D.brl(EXEMPLO)} de hora extra habitual geram <strong>${D.brl(EXEMPLO / 6)}</strong> de DSR em qualquer mês. Só com os feriados nacionais:</p>`
+      + `<div style="overflow-x:auto">${D.tabelaAnoHTML(ano, EXEMPLO)}</div>`;
+  }
   const { min, max } = D.extremos(ano);
   const valor = (x) => D.brl(EXEMPLO / x.c.uteis * x.c.descansos);
   const perc = (x) => x.perc.toFixed(1).replace('.', ',');
-  return `<p>Em ${ano}, os mesmos ${D.brl(EXEMPLO)} de hora extra geram de <strong>${valor(min)}</strong> de DSR em ${Q.nomeMes(min.mes)} (${perc(min)}%) a <strong>${valor(max)}</strong> em ${Q.nomeMes(max.mes)} (${perc(max)}%). Só com os feriados nacionais:</p>`
+  return `<p>Em ${ano}, os mesmos ${D.brl(EXEMPLO)} de hora extra geram de <strong>${valor(min)}</strong> de DSR em ${Q.nomeMes(min.mes)} (${perc(min)}%) a <strong>${valor(max)}</strong> em ${Q.nomeMes(max.mes)} (${perc(max)}%). Em dezembro, esta conta vale só para as horas feitas até o dia 15. Só com os feriados nacionais:</p>`
     + `<div style="overflow-x:auto">${D.tabelaAnoHTML(ano, EXEMPLO)}</div>`;
 }
 

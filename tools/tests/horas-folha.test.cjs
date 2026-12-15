@@ -150,3 +150,10 @@ test('com 210 horas (42h semanais), a hora e a hora extra ficam mais caras', () 
   // 200 horas (40h semanais): 2.200 ÷ 200 = 11,00; extra 16,50; 10 h = 165,00
   assert.equal(E.horasExtras({ bruto: 2200, jornadaMensal: 200, qtdHoras: 10, percentual: 50 }).totalHE, 165);
 });
+
+test('DSR de 1/6 nas calculadoras de horas extras, noturno e salário líquido', () => {
+  assert.equal(E.horasExtras({ bruto: 2100, jornadaMensal: 210, qtdHoras: 10, percentual: 50, dsr: true, regraDSR: 'sexto' }).valorDSR, 25); // 150 ÷ 6
+  assert.equal(E.folhaCompleta({ bruto: 2100, hJornadaMensal: 210, heQtd50: 10, regraDSR: 'sexto' }).dsrValor, 25);
+  const r = E.CALCS.noturno.calcular({ bruto: 2100, jornadaMensal: 210, horasNoturnas: 35, dsr: true, regraDSR: 'sexto' });
+  assert.equal(r.proventos[1].valor, 13.33); // 10 × 20% × 40 h = 80 ÷ 6
+});

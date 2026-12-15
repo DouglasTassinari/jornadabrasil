@@ -106,3 +106,13 @@ test('tabelas da página em dia com o motor', () => {
   assert.match(html, /<!--DSR-2027-INICIO--><p>/);
   assert.equal(gerador.montar(html), html, 'rode node tools/gerar-dsr.cjs');
 });
+
+test('a partir de 16/12/2026 o DSR é 1/6 (Portaria MTE 2.041/2026, art. 11)', () => {
+  const jan = D.calcular({ ano: 2027, mes: 1, modo: 'valor', valorVariavel: '500', sabadoDescanso: true });
+  assert.equal(jan.dsr, 83.33); // 500 ÷ 6; feriado e sábado não entram
+  const dez = { ano: 2026, mes: 12, modo: 'valor', valorVariavel: '520' };
+  assert.equal(D.calcular({ ...dez, periodo: 'antes' }).dsr, 100); // 520 ÷ 26 × 5
+  assert.equal(D.calcular({ ...dez, periodo: 'depois' }).dsr, 86.67);
+  assert.equal(D.calcular({ ano: 2026, mes: 11, modo: 'valor', valorVariavel: '230', periodo: 'depois' }).dsr, 70); // novembro: conta antiga
+  assert.match(D.mensagemRh(D.calcular({ ano: 2027, mes: 1, modo: 'valor', valorVariavel: '500', pagoDsr: '50' })), /÷ 6 = /);
+});
