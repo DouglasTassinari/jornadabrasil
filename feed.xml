@@ -6,7 +6,23 @@
     <atom:link href="https://jornadabrasil.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Guias sobre direitos trabalhistas, salário, férias, 13º, FGTS e a nova jornada de trabalho, com as regras e tabelas oficiais.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Tue, 15 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Rescisão atrasada: o prazo de 10 dias para pagar e a multa de um salário</title>
+      <link>https://jornadabrasil.com.br/blog/prazo-pagamento-rescisao/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/prazo-pagamento-rescisao/</guid>
+      <pubDate>Thu, 17 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Rescisão</category>
+      <description>A empresa tem 10 dias, contados do fim do contrato, para pagar a rescisão e entregar os documentos. Se atrasar, deve uma multa de um salário ao trabalhador. Veja como contar o prazo, quais documentos receber e o que fazer.</description>
+    </item>
+    <item>
+      <title>A escala 5x2 começou: o que conferir na sua escala e no holerite a partir de 16/12/2026</title>
+      <link>https://jornadabrasil.com.br/blog/escala-5x2-comecou/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/escala-5x2-comecou/</guid>
+      <pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Jornada de Trabalho</category>
+      <description>Desde 16/12/2026 valem os dois dias de descanso por semana e o limite de 42 horas, sem redução de salário. Checklist do que conferir na escala e no holerite de dezembro e o que fazer se a empresa não cumprir.</description>
+    </item>
     <item>
       <title>Portaria MTE 2.141: escala 5x2 em jornadas especiais</title>
       <link>https://jornadabrasil.com.br/blog/portaria-mte-2141-jornadas-especiais/</link>
@@ -470,22 +486,6 @@
       <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
       <category>Contrato de Trabalho</category>
       <description>Contrato de experiência em 2026: prazo máximo de 90 dias, prorrogação, direitos, rescisão antecipada e quando vira contrato por prazo indeterminado.</description>
-    </item>
-    <item>
-      <title>13º Salário 2026 — Como Calcular, Datas e Descontos</title>
-      <link>https://jornadabrasil.com.br/blog/decimo-terceiro-salario/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/decimo-terceiro-salario/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Direitos Trabalhistas</category>
-      <description>Aprenda como calcular o 13º salário em 2026: proporcional por meses trabalhados, INSS, IRRF, datas de pagamento da 1ª e 2ª parcela.</description>
-    </item>
-    <item>
-      <title>Demissão por acordo em 2026: direitos e cálculo (art. 484-A)</title>
-      <link>https://jornadabrasil.com.br/blog/demissao-por-acordo/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/demissao-por-acordo/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Rescisão</category>
-      <description>Demissão por acordo (distrato): aviso prévio pela metade, multa de 20% do FGTS, saque de 80% do saldo e por que não há seguro-desemprego. Com exemplo e comparação.</description>
     </item>
   </channel>
 </rss>
