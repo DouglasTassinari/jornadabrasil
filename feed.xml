@@ -6,7 +6,15 @@
     <atom:link href="https://jornadabrasil.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Guias sobre direitos trabalhistas, salário, férias, 13º, FGTS e a nova jornada de trabalho, com as regras e tabelas oficiais.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Thu, 17 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Contas de janeiro: como se preparar para IPVA, IPTU, matrícula e material escolar</title>
+      <link>https://jornadabrasil.com.br/blog/contas-de-janeiro/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/contas-de-janeiro/</guid>
+      <pubDate>Mon, 21 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Saúde Financeira</category>
+      <description>Janeiro concentra IPVA, IPTU, matrícula, material escolar e a fatura das festas. Veja como somar tudo, quanto guardar do 13º, quando vale pagar à vista e o que a escola não pode cobrar na lista de material.</description>
+    </item>
     <item>
       <title>Rescisão atrasada: o prazo de 10 dias para pagar e a multa de um salário</title>
       <link>https://jornadabrasil.com.br/blog/prazo-pagamento-rescisao/</link>
@@ -478,14 +486,6 @@
       <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
       <category>Direitos Trabalhistas</category>
       <description>Entenda como funciona o FGTS em 2026: depósito mensal de 8%, quando pode sacar, multa rescisória de 40% e situações que permitem saque.</description>
-    </item>
-    <item>
-      <title>Contrato de Experiência 2026 — Regras, Prazos e Direitos</title>
-      <link>https://jornadabrasil.com.br/blog/contrato-de-experiencia/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/contrato-de-experiencia/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Contrato de Trabalho</category>
-      <description>Contrato de experiência em 2026: prazo máximo de 90 dias, prorrogação, direitos, rescisão antecipada e quando vira contrato por prazo indeterminado.</description>
     </item>
   </channel>
 </rss>
