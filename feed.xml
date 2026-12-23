@@ -6,7 +6,15 @@
     <atom:link href="https://jornadabrasil.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Guias sobre direitos trabalhistas, salário, férias, 13º, FGTS e a nova jornada de trabalho, com as regras e tabelas oficiais.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 21 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Home office e teletrabalho: as regras da CLT, hora extra, equipamentos e volta ao presencial</title>
+      <link>https://jornadabrasil.com.br/blog/teletrabalho-home-office/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/teletrabalho-home-office/</guid>
+      <pubDate>Wed, 23 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Contrato de Trabalho</category>
+      <description>Trabalha de casa? Veja o que a CLT diz sobre teletrabalho: contrato por escrito, controle de jornada e hora extra, quem paga internet e equipamentos, mudança para o presencial com 15 dias de prazo e quem tem prioridade.</description>
+    </item>
     <item>
       <title>Contas de janeiro: como se preparar para IPVA, IPTU, matrícula e material escolar</title>
       <link>https://jornadabrasil.com.br/blog/contas-de-janeiro/</link>
@@ -478,14 +486,6 @@
       <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
       <category>Rescisão</category>
       <description>Entenda como funciona o aviso prévio em 2026: proporcional ao tempo de serviço, indenizado ou trabalhado, e quais seus direitos em cada situação.</description>
-    </item>
-    <item>
-      <title>FGTS 2026 — Como Funciona, Saque e Multa Explicados</title>
-      <link>https://jornadabrasil.com.br/blog/como-funciona-fgts/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/como-funciona-fgts/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Direitos Trabalhistas</category>
-      <description>Entenda como funciona o FGTS em 2026: depósito mensal de 8%, quando pode sacar, multa rescisória de 40% e situações que permitem saque.</description>
     </item>
   </channel>
 </rss>
