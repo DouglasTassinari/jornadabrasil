@@ -6,7 +6,15 @@
     <atom:link href="https://jornadabrasil.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Guias sobre direitos trabalhistas, salário, férias, 13º, FGTS e a nova jornada de trabalho, com as regras e tabelas oficiais.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Wed, 23 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Imposto de renda 2027: como a isenção até R$ 5 mil muda a sua declaração</title>
+      <link>https://jornadabrasil.com.br/blog/imposto-de-renda-2027-isencao/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/imposto-de-renda-2027-isencao/</guid>
+      <pubDate>Mon, 28 Dec 2026 15:00:00 GMT</pubDate>
+      <category>IRRF</category>
+      <description>A declaração de 2027 (ano-calendário 2026) é a primeira com a redução da Lei 15.270/2025: quem teve até R$ 60 mil de rendimentos tributáveis no ano fica sem imposto. Veja a regra anual, exemplos com restituição e o que muda para altas rendas.</description>
+    </item>
     <item>
       <title>Home office e teletrabalho: as regras da CLT, hora extra, equipamentos e volta ao presencial</title>
       <link>https://jornadabrasil.com.br/blog/teletrabalho-home-office/</link>
@@ -478,14 +486,6 @@
       <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
       <category>Rescisão</category>
       <description>Aprenda a calcular as verbas rescisórias em 2026: aviso prévio, saldo de salário, 13º proporcional, férias e FGTS. Para todos os tipos de demissão.</description>
-    </item>
-    <item>
-      <title>Aviso Prévio 2026 — Como Funciona, Cálculo e Direitos</title>
-      <link>https://jornadabrasil.com.br/blog/como-funciona-aviso-previo/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/como-funciona-aviso-previo/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Rescisão</category>
-      <description>Entenda como funciona o aviso prévio em 2026: proporcional ao tempo de serviço, indenizado ou trabalhado, e quais seus direitos em cada situação.</description>
     </item>
   </channel>
 </rss>
