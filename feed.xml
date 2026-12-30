@@ -6,7 +6,15 @@
     <atom:link href="https://jornadabrasil.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Guias sobre direitos trabalhistas, salário, férias, 13º, FGTS e a nova jornada de trabalho, com as regras e tabelas oficiais.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 28 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Metas financeiras para 2027: um plano simples, mês a mês</title>
+      <link>https://jornadabrasil.com.br/blog/metas-financeiras-2027/</link>
+      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/metas-financeiras-2027/</guid>
+      <pubDate>Wed, 30 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Saúde Financeira</category>
+      <description>Como fechar 2026 e montar metas financeiras realistas para 2027: o balanço do ano, a ordem certa (dívidas caras, reserva, objetivos), quanto guardar por mês, o calendário do dinheiro do ano e a revisão mensal de 15 minutos.</description>
+    </item>
     <item>
       <title>Imposto de renda 2027: como a isenção até R$ 5 mil muda a sua declaração</title>
       <link>https://jornadabrasil.com.br/blog/imposto-de-renda-2027-isencao/</link>
@@ -478,14 +486,6 @@
       <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
       <category>Jornada de Trabalho</category>
       <description>Aprenda a calcular horas extras em 2026: adicional de 50% em dias úteis, 100% em domingos e feriados, e o reflexo no DSR. Com exemplos práticos.</description>
-    </item>
-    <item>
-      <title>Como Calcular Rescisão de Contrato 2026 — Guia Completo</title>
-      <link>https://jornadabrasil.com.br/blog/como-calcular-rescisao/</link>
-      <guid isPermaLink="true">https://jornadabrasil.com.br/blog/como-calcular-rescisao/</guid>
-      <pubDate>Sun, 14 Jun 2026 15:00:00 GMT</pubDate>
-      <category>Rescisão</category>
-      <description>Aprenda a calcular as verbas rescisórias em 2026: aviso prévio, saldo de salário, 13º proporcional, férias e FGTS. Para todos os tipos de demissão.</description>
     </item>
   </channel>
 </rss>
